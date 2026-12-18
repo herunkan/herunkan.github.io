@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://herunkan.github.io/sitemap.xml
