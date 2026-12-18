@@ -216,3 +216,45 @@ a.proof .proof-value { color: var(--accent); }
 .cert-thumb img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; }
 .cert-card .experience-role { margin: .4rem 0 .5rem; }
 @media (max-width: 640px) { .cert-card { grid-template-columns: 1fr; } }
+
+/* ================= Case study pages ================= */
+.case { max-width: 880px; }
+.back-link { font-family: var(--font-mono); font-size: .85rem; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.case-header { margin-top: 2rem; }
+.case-title { font-size: clamp(2.6rem, 5.5vw, 3.8rem); font-weight: 700; line-height: 1.05; margin-top: .8rem; letter-spacing: -0.02em; }
+.case-lede { color: var(--text-2); font-size: 1.15rem; line-height: 1.7; margin-top: 1.2rem; }
+.case-facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 2.6rem; }
+.case-facts div { padding: 1rem 1.2rem; border-right: 1px solid var(--line); }
+.case-facts div:last-child { border-right: 0; }
+.case-facts dt { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.case-facts dd { font-weight: 600; font-size: .95rem; margin-top: .2rem; }
+.case-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.4rem; }
+.case-stats .stat-number { font-size: 2rem; }
+.case-figure { margin: 3rem 0; }
+.case-figure img { width: 100%; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: #000; }
+.case-figure.wide img { background: transparent; border: 0; border-radius: 0; }
+.case-figure figcaption { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); margin-top: .7rem; }
+.case-body section { margin-top: 4rem; }
+.case-body .section-title { font-size: 1.8rem; margin-bottom: 1.6rem; }
+.case-body p { color: var(--text-2); font-size: 1.05rem; line-height: 1.75; margin-top: 1rem; }
+.case-body p:first-of-type { margin-top: 0; }
+.case-list { display: grid; gap: .9rem; margin-top: 1rem; }
+.case-list li { position: relative; padding-left: 1.3rem; color: var(--text-2); font-size: 1.02rem; line-height: 1.7; }
+.case-list li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; background: var(--accent); }
+.case-list strong { color: var(--text); }
+.case-flow { border-radius: var(--radius); margin: 1.6rem 0; }
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.4rem; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 1.1rem 1.2rem; }
+.case-body .rule p { font-size: .95rem; margin-top: .5rem; }
+.case-body .rule p.card-category { margin-top: 0; font-size: .74rem; color: var(--accent); }
+.case-body .disclaimer { font-family: var(--font-mono); font-size: .8rem; color: var(--muted); margin-top: 2rem; }
+.case-footer { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .case-facts { grid-template-columns: 1fr 1fr; }
+  .case-facts div:nth-child(2) { border-right: 0; }
+  .case-facts div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .case-stats { grid-template-columns: 1fr 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+}
+.case-body .flow p.flow-title { color: #fff; font-size: .72rem; margin: 0; line-height: 1.4; }
