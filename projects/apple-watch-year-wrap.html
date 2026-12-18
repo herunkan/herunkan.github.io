@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Watch Year Wrap: case study | Herun Kan</title>
+  <meta name="description" content="How I built a Spotify Wrapped-style year in review from a 1 GB Apple Health export that never leaves the browser: streaming parse, data cleaning rules, metrics and testing.">
+  <meta name="theme-color" content="#f3f4f5">
+  <meta property="og:title" content="Apple Watch Year Wrap: case study">
+  <meta property="og:description" content="A 2.1 million record health export, parsed in about 12 seconds in the browser, turned into a year in review.">
+  <meta property="og:image" content="https://herunkan.github.io/assets/year-wrap/story-cards.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%232e6a55'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>HK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+  </script>
+</head>
+<body class="case-page">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><span class="logo-mark">HK</span><span class="logo-name">Herun Kan</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../index.html#work">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../resume.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Resume</a>
+        <a href="../index.html#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="main-content case">
+    <a href="../index.html#work" class="back-link">← All projects</a>
+
+    <header class="case-header">
+      <p class="card-category">Case study · Data product &amp; visualization</p>
+      <h1 class="case-title">Apple Watch Year Wrap</h1>
+      <p class="case-lede">A Spotify Wrapped-style year in review for Apple Watch users. You drop in your Apple Health export and get your year in workouts, rings, steps, VO2 max, sleep and weight, compared with last year and with public health norms. The whole thing runs in the browser, so your health data is never uploaded.</p>
+      <div class="hero-actions">
+        <a href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" class="btn btn-primary" target="_blank" rel="noopener">Try the live demo ↗</a>
+        <a href="https://github.com/herunkan/Apple-Health-and-Fitness-Wrapped-" class="btn btn-secondary" target="_blank" rel="noopener">View the code ↗</a>
+      </div>
+    </header>
+
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Data, design &amp; build</dd></div>
+      <div><dt>Input</dt><dd>Apple Health export.zip (~1 GB XML)</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript, React, Vite, Web Workers</dd></div>
+      <div><dt>Status</dt><dd>v1 live on GitHub Pages</dd></div>
+    </dl>
+
+    <div class="case-stats">
+      <div class="stat-card"><span class="stat-number">2.1M</span><span class="stat-label">records in a real test export</span></div>
+      <div class="stat-card"><span class="stat-number">~12 s</span><span class="stat-label">to parse it in Chrome</span></div>
+      <div class="stat-card"><span class="stat-number">0</span><span class="stat-label">bytes uploaded to a server</span></div>
+      <div class="stat-card"><span class="stat-number">72</span><span class="stat-label">automated tests</span></div>
+    </div>
+
+    <figure class="case-figure wide">
+      <img src="../assets/year-wrap/story-cards.jpg" alt="Five story cards from the sample year: 22,956 exercise minutes, 256 days with all rings closed, 307 workouts by sport, a +94% turning point in May, and 1,521 km covered" loading="lazy">
+      <figcaption>The tap-through story, generated from the built-in sample year. Each card can be saved as a 1080 × 1920 PNG.</figcaption>
+    </figure>
+
+    <article class="case-body">
+      <section>
+        <h2 class="section-title">The problem</h2>
+        <p>Apple Watch collects years of detailed health data, but the Health app only shows it one metric at a time. There's no single "here's your year" view like Spotify Wrapped or Strava's Year in Sport. Apple does let you export everything, but you get a zip with one huge XML file, often around 1 GB, that nobody can read.</p>
+        <p>I wanted to turn that file into something a person would actually enjoy and share, without asking them to upload sensitive health data to anyone's server.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Constraints</h2>
+        <ul class="case-list">
+          <li><strong>Private by design.</strong> No backend at all. The file is read inside the browser tab and is gone when the tab closes.</li>
+          <li><strong>Big input, small device.</strong> A 1 GB XML file can't be loaded into memory at once, especially on a laptop browser.</li>
+          <li><strong>Messy source data.</strong> iPhone and Watch both record steps, workouts repeat their records, sleep comes in fragments, and time zones shift when you travel.</li>
+          <li><strong>Honest numbers.</strong> A card with too little data is worse than no card, so every metric needs a minimum-data rule.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">How the data flows</h2>
+        <p>The app streams the export once, keeps only small daily totals, and computes the year from those. That's essentially an ETL pipeline that runs in a browser tab.</p>
+        <div class="flow case-flow">
+          <p class="flow-title">export.zip → year summary</p>
+          <div class="flow-row">
+            <div class="node"><span class="node-kind">extract</span><b>Unzip in chunks</b><small>fflate, inside a Web Worker so the page stays smooth</small></div>
+            <span class="arrow">→</span>
+            <div class="node"><span class="node-kind">extract</span><b>Scan XML</b><small>pull out one tag at a time, never the whole document</small></div>
+            <span class="arrow">→</span>
+            <div class="node"><span class="node-kind amber">transform</span><b>Aggregate</b><small>apply data rules, keep daily rows only</small></div>
+          </div>
+          <div class="flow-row">
+            <div class="node"><span class="node-kind">load</span><b>HealthModel</b><small>a few thousand rows of plain JSON</small></div>
+            <span class="arrow">→</span>
+            <div class="node"><span class="node-kind">metrics</span><b>Pure functions</b><small>one year's numbers, personas, turning point</small></div>
+            <span class="arrow">→</span>
+            <div class="node node-out"><span class="node-kind">present</span><b>Stats, story, poster</b><small>React UI and PNG export</small></div>
+          </div>
+        </div>
+        <p>Shrinking about 2 million raw records to a few thousand daily rows up front is what makes everything after it fast and simple. The metrics layer is pure functions over that small model, which also made it easy to test.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Cleaning the data</h2>
+        <p>Most of the work was deciding what counts. These are the rules the aggregator applies:</p>
+        <div class="rules-grid">
+          <div class="rule"><p class="card-category">Dates</p><p>Each sample uses the time zone it was recorded in, not the browser's, so a trip abroad doesn't shift workouts to the wrong day.</p></div>
+          <div class="rule"><p class="card-category">Steps</p><p>iPhone and Watch both count steps. For each hour I keep the device with more steps instead of adding them, which avoids double counting.</p></div>
+          <div class="rule"><p class="card-category">Duplicates</p><p>Apple repeats the records inside each workout at the top level, so the nested copies are skipped.</p></div>
+          <div class="rule"><p class="card-category">Sleep</p><p>Fragments are grouped into sessions, each night belongs to the morning you woke up, and Watch nights with sleep stages beat iPhone "In bed" estimates.</p></div>
+          <div class="rule"><p class="card-category">Tracked days</p><p>A day counts only if the watch was actually worn, meaning it has some Stand or Exercise data.</p></div>
+          <div class="rule"><p class="card-category">Fair comparisons</p><p>"vs last year" shows only when last year has 60+ tracked days. If the spans differ a lot (say the watch arrived in September), totals are compared at the same daily pace.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Turning numbers into a story</h2>
+        <figure class="case-figure">
+          <img src="../assets/year-wrap/summary-grid.jpg" alt="Summary grid: exercise minutes, rings closed, sport mix, a 365-day heatmap, distance, steps and VO2 max" loading="lazy">
+          <figcaption>The "all the numbers" view: totals, a 365-day heatmap and comparisons with last year and public norms.</figcaption>
+        </figure>
+        <ul class="case-list">
+          <li><strong>Turning point.</strong> I compare each month's average with the month before across five measures (exercise minutes a day, workouts a week, distance a week, steps a day, sleep a night) and surface the biggest change of 60% or more. Months need 20+ tracked days, and growth from a tiny base doesn't count.</li>
+          <li><strong>Personas.</strong> Rule-based labels with strength scores, for example a runner persona that needs at least 300 km of running. It shows up to three, strongest first, each backed by facts from the data.</li>
+          <li><strong>Public norms.</strong> VO2 max is placed against FRIEND registry percentiles, sleep against the CDC's 7-hour guideline, and steps against 7,000 a day (Lancet Public Health, 2025).</li>
+          <li><strong>Thin data hides cards.</strong> For example, VO2 max needs at least 3 readings and sleep needs 14 nights, otherwise the card is skipped.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">Testing and quality</h2>
+        <p>The parser, aggregator and metrics are covered by 72 automated tests in Vitest, including robustness tests that simulate very different users: an iPhone-only user with no watch, a brand-new watch owner with three weeks of data, an export made in January, and metric units in a Tokyo time zone with a German locale. Two made-up years of sample data are generated from a fixed seed (a morning runner who adds strength training in April), so the demo works for anyone and no real person's data is in the repo. A command-line script runs the same parser outside the browser to check a year's numbers.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Results &amp; what I learned</h2>
+        <ul class="case-list">
+          <li>A 2.1 million record (990 MB) export is parsed in about 12 seconds in Chrome, entirely on the user's machine.</li>
+          <li>The output is shareable: a tap-through story, PNG cards and a one-page poster. Weight stays hidden unless the user opts in.</li>
+          <li>Most of the value was in the cleaning rules, not the charts. Deciding how to de-duplicate steps or assign a night of sleep changed the headline numbers more than any visual choice.</li>
+        </ul>
+        <p class="disclaimer">Not medical advice. All numbers shown on this page come from the built-in sample year.</p>
+      </section>
+    </article>
+
+    <div class="case-footer">
+      <a href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" class="btn btn-primary" target="_blank" rel="noopener">Try the live demo ↗</a>
+      <a href="../index.html#work" class="btn btn-secondary">← Back to all projects</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav>
+      <p>© <span id="year">2026</span> Herun Kan</p>
+    </div>
+  </footer>
+
+  <script src="../js/case.js"></script>
+</body>
+</html>
