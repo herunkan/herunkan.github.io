@@ -56,7 +56,7 @@
             <span class="proof-label">Year Wrap</span><span class="proof-value">Live demo ↗</span>
           </a>
           <div class="proof"><span class="proof-label">General Motors</span><span class="proof-value">Python + MySQL ETL</span></div>
-          <div class="proof"><span class="proof-label">Data platform</span><span class="proof-value">Kafka → dbt → Snowflake</span></div>
+          <div class="proof"><span class="proof-label">USC dashboard</span><span class="proof-value">React + D3 maps</span></div>
         </div>
 
         <p class="last-pushed" id="lastPushed"></p>
@@ -126,30 +126,31 @@
 
         <article class="featured-card reveal">
           <div class="flow">
-            <p class="flow-title">How events move through the analytics platform</p>
+            <p class="flow-title">How the dashboard is put together</p>
             <div class="flow-row">
-              <div class="node"><span class="node-kind">kafka · flink</span><b>Stream in</b><small>plus batch ingestion</small></div>
+              <div class="node"><span class="node-kind">sources</span><b>Obesity rates</b><small>state rates by year</small></div>
               <span class="arrow">→</span>
-              <div class="node"><span class="node-kind">pyspark</span><b>Process</b><small>clean, join, dedupe</small></div>
+              <div class="node"><span class="node-kind">python</span><b>Clean &amp; reshape</b><small>tidy CSVs per view</small></div>
               <span class="arrow">→</span>
-              <div class="node"><span class="node-kind">iceberg · minio</span><b>Lake storage</b><small>table format on S3 API</small></div>
+              <div class="node"><span class="node-kind">geojson</span><b>Join to shapes</b><small>states &amp; counties</small></div>
             </div>
             <div class="flow-row">
-              <div class="node node-dashed"><span class="node-kind amber">airflow</span><b>Orchestrate</b><small>retries, quality checks</small></div>
+              <div class="node"><span class="node-kind">d3 · choropleth</span><b>National map</b><small>obesity rate by state</small></div>
               <span class="arrow">→</span>
-              <div class="node"><span class="node-kind">dbt · snowflake</span><b>Star schema</b><small>SCD Type 2</small></div>
+              <div class="node"><span class="node-kind">d3 · time series</span><b>Trends</b><small>obesity &amp; hospital counts</small></div>
               <span class="arrow">→</span>
-              <div class="node node-out"><span class="node-kind">output</span><b>Metrics</b><small>MAU, retention, A/B</small></div>
+              <div class="node node-out"><span class="node-kind">react</span><b>County maps</b><small>CO &amp; MO hospitals</small></div>
             </div>
           </div>
           <div class="card-content">
-            <p class="card-category">Data engineering &amp; experimentation</p>
-            <h3 class="card-title">Analytics Platform: streaming to star schema to A/B tests</h3>
-            <p class="card-desc">A Dockerized platform combining Kafka/Flink streaming with batch ingestion, PySpark processing and Iceberg storage, orchestrated in Airflow. Event data is modeled in Snowflake with dbt, then used to simulate A/B tests and funnels and to automate MAU, retention and revenue metrics.</p>
-            <p class="card-metric"><strong>End to end</strong> from raw events to dashboard-ready views, with data-quality tests</p>
-            <ul class="tech-tags"><li>Kafka</li><li>Flink</li><li>PySpark</li><li>Iceberg</li><li>Airflow</li><li>dbt</li><li>Snowflake</li></ul>
+            <p class="card-category">Data visualization · USC team project</p>
+            <h3 class="card-title"><a href="https://dsci-554.github.io/project-love-and-peace/" target="_blank" rel="noopener">U.S. Obesity &amp; Hospital Dashboard</a></h3>
+            <p class="card-desc">An interactive dashboard exploring U.S. obesity rates alongside hospital access. A national choropleth and time-series charts show the trend, and county maps for Colorado and Missouri plot hospital locations against population.</p>
+            <p class="card-metric"><strong>3 linked views</strong> from national trend down to individual hospitals</p>
+            <ul class="tech-tags"><li>D3.js</li><li>React</li><li>GeoJSON</li><li>Python</li></ul>
             <div class="card-actions">
-              <a href="https://github.com/herunkan" class="btn btn-primary btn-sm" target="_blank" rel="noopener">GitHub ↗</a>
+              <a href="https://dsci-554.github.io/project-love-and-peace/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Live demo ↗</a>
+              <a href="https://github.com/herunkan/Obesity-Hospital-Dashboard" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Code ↗</a>
             </div>
           </div>
         </article>
@@ -167,15 +168,11 @@
       </div>
 
       <div class="project-grid">
-        <article class="project-card reveal" data-tags="analytics">
-          <p class="card-category">Data visualization · USC team project</p>
-          <h3 class="card-title">U.S. Obesity &amp; Hospital Dashboard</h3>
-          <p class="card-desc">An interactive dashboard pairing a national obesity choropleth and time-series trends with county-level hospital maps for Colorado and Missouri.</p>
-          <ul class="tech-tags"><li>D3.js</li><li>React</li><li>GeoJSON</li><li>Python</li></ul>
-          <div class="card-actions">
-            <a href="https://dsci-554.github.io/project-love-and-peace/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Live demo ↗</a>
-            <a href="https://github.com/herunkan/Obesity-Hospital-Dashboard" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Code ↗</a>
-          </div>
+        <article class="project-card reveal" data-tags="engineering analytics">
+          <p class="card-category">Data engineering bootcamp · 2025–2026</p>
+          <h3 class="card-title">Analytics Platform &amp; Experimentation</h3>
+          <p class="card-desc">Hands-on bootcamp work: Kafka/Flink streaming and batch ingestion, PySpark processing and Iceberg storage, orchestrated in Airflow with data-quality checks. Event data modeled in Snowflake with dbt (star schema, SCD Type 2), then used for A/B test, funnel, MAU and retention metrics.</p>
+          <ul class="tech-tags"><li>Kafka</li><li>Flink</li><li>PySpark</li><li>Airflow</li><li>dbt</li><li>Snowflake</li></ul>
         </article>
 
         <article class="project-card reveal" data-tags="engineering">
