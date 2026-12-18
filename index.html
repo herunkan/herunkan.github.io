@@ -1,179 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Herun Kan | Data Professional</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herun Kan | Data Analyst &amp; Data Engineer</title>
+  <meta name="description" content="Herun Kan: data analyst with an M.S. in Applied Data Science from USC. SQL, Python, Power BI, dbt, Airflow, Spark. Projects, experience and resume.">
+  <meta name="theme-color" content="#f3f4f5">
+  <meta property="og:title" content="Herun Kan | Data Analyst &amp; Data Engineer">
+  <meta property="og:description" content="SQL, Python and Power BI analyst who also builds the pipelines behind the dashboards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://herunkan.github.io/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%232e6a55'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>HK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+  </script>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Herun Kan</h1>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <li><a href="resume.pdf" target="_blank">Resume</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="logo"><span class="logo-mark">HK</span><span class="logo-name">Herun Kan</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="resume.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Resume</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
 
-    <section id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2>Graduate student in Data Science @ USC</h2>
-                <p>Turning data into actionable insights</p>
-                <div class="cta-buttons">
-                    <a href="#projects" class="btn primary">View My Work</a>
-                    <a href="#contact" class="btn secondary">Get In Touch</a>
-                </div>
-            </div>
+  <main class="main-content" id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="about">
+      <div class="hero-left">
+        <p class="hero-badge">Open to Data Analyst, Data Engineer &amp; Analytics Engineer roles</p>
+        <h1 class="hero-title">Herun Kan</h1>
+        <p class="hero-role">Data Analyst &amp; Data Engineer</p>
+        <p class="hero-meta">M.S. Applied Data Science, USC · English / Mandarin</p>
+        <h2 class="hero-tagline">Analysis that drives decisions.<br><span class="accent">Pipelines that hold up.</span></h2>
+
+        <div class="terminal" aria-hidden="true"><span class="prompt">&gt;</span> <span id="typed"></span><span class="caret">|</span></div>
+
+        <p class="hero-bio">I like starting with a business question and owning the path to the answer: pulling the data, cleaning it, modeling it in SQL and dbt, and putting it in front of people in Power BI. At General Motors and EY I did exactly that with parts catalogs and employee surveys. Lately I built <a href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" target="_blank" rel="noopener">Apple Watch Year Wrap</a>, which turns a 1 GB health export into a year in review without leaving the browser.</p>
+
+        <div class="hero-proof">
+          <a class="proof" href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" target="_blank" rel="noopener">
+            <span class="proof-label">Year Wrap</span><span class="proof-value">Live demo ↗</span>
+          </a>
+          <div class="proof"><span class="proof-label">General Motors</span><span class="proof-value">Python + MySQL ETL</span></div>
+          <div class="proof"><span class="proof-label">USC dashboard</span><span class="proof-value">React + D3 maps</span></div>
         </div>
+
+        <p class="last-pushed" id="lastPushed"></p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">See the projects</a>
+          <a href="resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener">View resume</a>
+          <a href="#contact" class="btn btn-secondary">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <figure class="portrait-card">
+          <div class="portrait">
+            <img src="assets/portrait.jpg" alt="Herun Kan" onerror="this.remove()">
+            <span class="portrait-fallback" aria-hidden="true">HK</span>
+          </div>
+          <figcaption>
+            <strong>Herun Kan</strong>
+            <span>M.S. Applied Data Science, University of Southern California</span>
+          </figcaption>
+        </figure>
+        <div class="stats">
+          <div class="stat-card"><span class="stat-number" data-to="2">2</span><span class="stat-label">Data analyst internships</span></div>
+          <div class="stat-card"><span class="stat-number" data-to="8">8</span><span class="stat-label">Projects on GitHub</span></div>
+          <div class="stat-card"><span class="stat-number" data-to="3.6" data-dec="1">3.6</span><span class="stat-label">GPA, M.S. at USC</span></div>
+          <div class="stat-card"><span class="stat-number" data-to="3.74" data-dec="2">3.74</span><span class="stat-label">GPA, B.A. at Rutgers</span></div>
+        </div>
+      </div>
     </section>
 
-    <section id="about">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Hello! I'm Herun, a data professional with expertise in data analysis, data science, and data engineering. With experience working with SQL, Python, and various data visualization tools, I excel at extracting meaningful insights from complex datasets.</p>
-                    <p>I'm passionate about solving real-world problems through data-driven approaches. My background in both technical implementation and business analysis allows me to bridge the gap between raw data and actionable business intelligence.</p>
-                    <p>Currently seeking opportunities as a <strong>Data Analyst</strong>, <strong>Data Scientist</strong>, or <strong>Data Engineer</strong> where I can leverage my technical skills and analytical mindset to drive data-informed decision making.</p>
-                </div>
+    <!-- ================= SELECTED WORK ================= -->
+    <section class="section" id="work">
+      <h2 class="section-title">Selected work</h2>
+
+      <div class="featured-grid">
+        <article class="featured-card reveal">
+          <div class="flow">
+            <p class="flow-title">How a Health export becomes a Year Wrap</p>
+            <div class="flow-row">
+              <div class="node"><span class="node-kind">input</span><b>export.zip</b><small>~1 GB of XML, never uploaded</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">web worker</span><b>Stream &amp; unzip</b><small>chunked, page stays smooth</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">scanner</span><b>Parse tags</b><small>one record at a time</small></div>
             </div>
-        </div>
+            <div class="flow-row">
+              <div class="node"><span class="node-kind">aggregate</span><b>Daily rows</b><small>a few thousand rows of JSON</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">metrics</span><b>Year summary</b><small>vs last year &amp; public norms</small></div>
+              <span class="arrow">→</span>
+              <div class="node node-out"><span class="node-kind">output</span><b>Story + poster</b><small>PNG export</small></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <p class="card-category">Data product &amp; visualization</p>
+            <h3 class="card-title"><a href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" target="_blank" rel="noopener">Apple Watch Year Wrap: a Spotify Wrapped for your health data</a></h3>
+            <p class="card-desc">Drop in an Apple Health export and get your year: workouts, rings, steps, VO2 max, sleep and weight, compared with last year and public norms, plus fastest 1 km and 5 km from GPS routes. Everything runs in the browser, so nothing is uploaded.</p>
+            <p class="card-metric"><strong>~1 GB</strong> export parsed entirely client-side, no server</p>
+            <ul class="tech-tags"><li>TypeScript</li><li>React</li><li>Web Workers</li><li>Streaming XML</li><li>Data viz</li></ul>
+            <div class="card-actions">
+              <a href="https://herunkan.github.io/Apple-Health-and-Fitness-Wrapped-/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Live demo ↗</a>
+              <a href="https://github.com/herunkan/Apple-Health-and-Fitness-Wrapped-" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="featured-card reveal">
+          <div class="flow">
+            <p class="flow-title">How the dashboard is put together</p>
+            <div class="flow-row">
+              <div class="node"><span class="node-kind">sources</span><b>Obesity rates</b><small>state rates by year</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">python</span><b>Clean &amp; reshape</b><small>tidy CSVs per view</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">geojson</span><b>Join to shapes</b><small>states &amp; counties</small></div>
+            </div>
+            <div class="flow-row">
+              <div class="node"><span class="node-kind">d3 · choropleth</span><b>National map</b><small>obesity rate by state</small></div>
+              <span class="arrow">→</span>
+              <div class="node"><span class="node-kind">d3 · time series</span><b>Trends</b><small>obesity &amp; hospital counts</small></div>
+              <span class="arrow">→</span>
+              <div class="node node-out"><span class="node-kind">react</span><b>County maps</b><small>CO &amp; MO hospitals</small></div>
+            </div>
+          </div>
+          <div class="card-content">
+            <p class="card-category">Data visualization · USC team project</p>
+            <h3 class="card-title"><a href="https://dsci-554.github.io/project-love-and-peace/" target="_blank" rel="noopener">U.S. Obesity &amp; Hospital Dashboard</a></h3>
+            <p class="card-desc">An interactive dashboard exploring U.S. obesity rates alongside hospital access. A national choropleth and time-series charts show the trend, and county maps for Colorado and Missouri plot hospital locations against population.</p>
+            <p class="card-metric"><strong>3 linked views</strong> from national trend down to individual hospitals</p>
+            <ul class="tech-tags"><li>D3.js</li><li>React</li><li>GeoJSON</li><li>Python</li></ul>
+            <div class="card-actions">
+              <a href="https://dsci-554.github.io/project-love-and-peace/" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Live demo ↗</a>
+              <a href="https://github.com/herunkan/Obesity-Hospital-Dashboard" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Code ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="projects">
-        <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>U.S. Obesity and Health Indicators Dashboard</h3>
-                    <p>Interactive web dashboard analyzing the intersection of healthcare, food access, and education across U.S. states. Built with React, D3.js, Python, and GeoJSON.</p>
-                    <div class="tags">
-                        <span>Data Visualization</span>
-                        <span>React</span>
-                        <span>D3.js</span>
-                        <span>GeoJSON</span>
-                        <span>Python</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/herunkan/Obesity-Dashboard" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://dsci-554.github.io/project-love-and-peace/" target="_blank"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>ChatDB</h3>
-                    <p>An interactive ChatGPT-like application for learning and executing SQL and NoSQL queries in natural language. Built a data pipeline using Hadoop, implemented with Pandas, MySQL/MongoDB, and NLTK.</p>
-                    <div class="tags">
-                        <span>NLP</span>
-                        <span>SQL</span>
-                        <span>MongoDB</span>
-                        <span>Hadoop</span>
-                        <span>Data Pipeline</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/herunkan/551chatdb" target="_blank"><i class="fab fa-github"></i> Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <h3>Machine Learning for Data Science (DSCI 552)</h3>
-                    <p>Applied ML methods including regression, classification, clustering, and neural networks.</p>
-                    <div class="tags">
-                        <span>Python</span>
-                        <span>Pandas</span>
-                        <span>scikit-learn</span>
-                        <span>TensorFlow</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/herunkan/Machine-Learning-for-Data-Science/tree/main" target="_blank"><i class="fab fa-github"></i> Code</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- ================= MORE PROJECTS ================= -->
+    <section class="section" id="projects">
+      <h2 class="section-title">More projects</h2>
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="analytics">Analytics &amp; BI</button>
+        <button class="filter-btn" data-filter="engineering">Data Engineering</button>
+        <button class="filter-btn" data-filter="ml">Machine Learning</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal" data-tags="engineering analytics">
+          <p class="card-category">Data engineering bootcamp · 2025–2026</p>
+          <h3 class="card-title">Analytics Platform &amp; Experimentation</h3>
+          <p class="card-desc">Hands-on bootcamp work: Kafka/Flink streaming and batch ingestion, PySpark processing and Iceberg storage, orchestrated in Airflow with data-quality checks. Event data modeled in Snowflake with dbt (star schema, SCD Type 2), then used for A/B test, funnel, MAU and retention metrics.</p>
+          <ul class="tech-tags"><li>Kafka</li><li>Flink</li><li>PySpark</li><li>Airflow</li><li>dbt</li><li>Snowflake</li></ul>
+        </article>
+
+        <article class="project-card reveal" data-tags="engineering">
+          <p class="card-category">Backend &amp; databases</p>
+          <h3 class="card-title">Job Application Tracker API</h3>
+          <p class="card-desc">A PostgreSQL-backed REST API with CRUD, Pydantic validation, search, filtering, pagination and aggregation. SQLAlchemy models with keys, enums and constraints, all in Docker Compose.</p>
+          <ul class="tech-tags"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Docker</li></ul>
+          <div class="card-actions">
+            <a href="https://github.com/herunkan/JobApplicationTracker" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tags="engineering analytics">
+          <p class="card-category">NLP &amp; databases</p>
+          <h3 class="card-title">ChatDB: natural language to SQL and NoSQL</h3>
+          <p class="card-desc">Translates plain-language questions into SQL and MongoDB queries for non-technical users, with Hadoop-based ingestion and schema exploration.</p>
+          <ul class="tech-tags"><li>Python</li><li>NLTK</li><li>MySQL</li><li>MongoDB</li><li>Hadoop</li></ul>
+          <div class="card-actions">
+            <a href="https://github.com/herunkan/551chatdb" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tags="analytics ml">
+          <p class="card-category">Applied data science · USC DSCI 560</p>
+          <h3 class="card-title">Data Science Professional Practicum</h3>
+          <p class="card-desc">Labs and projects covering data collection, processing and analysis end to end.</p>
+          <ul class="tech-tags"><li>Python</li><li>Pandas</li><li>ML</li></ul>
+          <div class="card-actions">
+            <a href="https://github.com/herunkan/Data-Science-Professional-Practicum" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tags="ml">
+          <p class="card-category">Machine learning · USC DSCI 552</p>
+          <h3 class="card-title">Machine Learning for Data Science</h3>
+          <p class="card-desc">Regression, classification, clustering and neural networks applied to real datasets.</p>
+          <ul class="tech-tags"><li>scikit-learn</li><li>TensorFlow</li><li>Pandas</li></ul>
+          <div class="card-actions">
+            <a href="https://github.com/herunkan/Machine-Learning-for-Data-Science" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-tags="analytics engineering">
+          <p class="card-category">API data collection · Rutgers</p>
+          <h3 class="card-title">NYT Critics' Picks Analysis, 2015–2020</h3>
+          <p class="card-desc">Pulled movie reviews from the NYT Article Search API to find car-themed critics' picks and track how often they were mentioned, stored as JSON and CSV.</p>
+          <ul class="tech-tags"><li>Python</li><li>REST API</li><li>OOP</li></ul>
+          <div class="card-actions">
+            <a href="https://github.com/herunkan/NYT-Movie-Critics-Picks-Analysis-2015-2020-" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View repository ↗</a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="skills">
-        <div class="container">
-            <h2 class="section-title">Skills</h2>
-            <div class="skills-container">
-                <div class="skill-category">
-                    <h3>Data Analysis</h3>
-                    <ul class="skills-list">
-                        <li>Tableau</li>
-                        <li>Power BI</li>
-                        <li>Matplotlib</li>
-                        <li>Seaborn</li>
-                        <li>GGPlot2</li>
-                        <li>D3.js</li>
-                        <li>Excel</li>
-                        <li>Statistical Analysis</li>
-                        <li>Data Cleaning</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Data Science</h3>
-                    <ul class="skills-list">
-                        <li>Machine Learning</li>
-                        <li>TensorFlow</li>
-                        <li>scikit-learn</li>
-                        <li>PyTorch</li>
-                        <li>Prediction Models</li>
-                        <li>Neural Networks</li>
-                        <li>A/B Testing</li>
-                        <li>NLP</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Data Engineering</h3>
-                    <ul class="skills-list">
-                        <li>Python (Pandas, Numpy)</li>
-                        <li>R</li>
-                        <li>SQL (MySQL, NoSQL)</li>
-                        <li>Hadoop</li>
-                        <li>Spark</li>
-                        <li>ETL Pipelines</li>
-                        <li>AWS EC2</li>
-                        <li>Data Warehousing</li>
-                    </ul>
-                </div>
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="experience-list">
+        <article class="experience-card reveal">
+          <div class="exp-head">
+            <div>
+              <h3 class="experience-role">Data Analyst Intern</h3>
+              <p class="exp-company">General Motors · Aftermarket Product Center (GMIO &amp; China HQ)</p>
             </div>
-        </div>
+            <p class="exp-date">Jun 2024 – Aug 2024 · Shanghai</p>
+          </div>
+          <ul>
+            <li>Built a Python and MySQL ETL pipeline to extract, clean and standardize high-volume automotive parts data from TecDoc and OEM catalogs.</li>
+            <li>Visualized vehicles-in-operation data in Power BI to identify makes and models with a growing presence on the road.</li>
+            <li>Analyzed aftermarket demand by part category and leading brand to inform next-season product recommendations for manufacturing partners.</li>
+          </ul>
+          <ul class="tech-tags"><li>Python</li><li>MySQL</li><li>ETL</li><li>Power BI</li></ul>
+        </article>
+        <article class="experience-card reveal">
+          <div class="exp-head">
+            <div>
+              <h3 class="experience-role">Data Analyst Intern</h3>
+              <p class="exp-company">Ernst &amp; Young Hua Ming LLP · Human Resources Analytics</p>
+            </div>
+            <p class="exp-date">Jun 2023 – Aug 2023 · Shanghai</p>
+          </div>
+          <ul>
+            <li>Cleaned and structured employee survey data spanning about 100 questions across 5–6 departments.</li>
+            <li>Created Power BI visualizations and PowerPoint presentations to communicate survey findings.</li>
+            <li>Supported daily HR operations, including payroll processing and onboarding and offboarding.</li>
+          </ul>
+          <ul class="tech-tags"><li>Excel</li><li>Power BI</li><li>PowerPoint</li></ul>
+        </article>
+      </div>
+
+      <h2 class="section-title sub">Education</h2>
+      <div class="edu-grid">
+        <article class="experience-card reveal">
+          <p class="exp-date">Aug 2024 – May 2026</p>
+          <h3 class="experience-role">University of Southern California</h3>
+          <p class="exp-company">M.S. Applied Data Science · GPA 3.6</p>
+        </article>
+        <article class="experience-card reveal">
+          <p class="exp-date">Aug 2020 – May 2024</p>
+          <h3 class="experience-role">Rutgers, The State University of New Jersey</h3>
+          <p class="exp-company">B.A. Information Technology &amp; Informatics, Minor in Business Administration · GPA 3.74</p>
+        </article>
+      </div>
     </section>
 
-    <section id="contact">
-        <div class="container">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-content">
-                <p>I'm currently looking for opportunities in data analysis, data science, and data engineering. Feel free to reach out if you'd like to connect!</p>
-                <div class="contact-links">
-                    <a href="mailto:herunkan.work@gmail.com" class="contact-link">
-                        <i class="fas fa-envelope"></i> herunkan.work@gmail.com
-                    </a>
-                    <a href="tel:9084996898" class="contact-link">
-                        <i class="fas fa-phone"></i> (908) 499-6898
-                    </a>
-                    <a href="https://www.linkedin.com/in/herun-kan-92b358224/" target="_blank" class="contact-link">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                    <a href="https://github.com/herunkan" target="_blank" class="contact-link">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-        </div>
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category reveal"><h3>Analysis &amp; reporting</h3><ul class="tech-tags"><li>SQL (CTEs, window functions)</li><li>Python (Pandas, NumPy)</li><li>Excel</li><li>Power BI</li><li>Tableau</li><li>A/B testing</li><li>Statistical analysis</li></ul></div>
+        <div class="skill-category reveal"><h3>Data engineering</h3><ul class="tech-tags"><li>dbt</li><li>Dimensional modeling</li><li>ETL / ELT</li><li>Airflow</li><li>Spark / PySpark</li><li>Kafka</li><li>Flink</li><li>Iceberg</li></ul></div>
+        <div class="skill-category reveal"><h3>Databases &amp; warehousing</h3><ul class="tech-tags"><li>Snowflake</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li></ul></div>
+        <div class="skill-category reveal"><h3>Tools &amp; cloud</h3><ul class="tech-tags"><li>Git</li><li>Docker</li><li>pytest</li><li>AWS (S3, EC2, EMR, Lambda)</li><li>FastAPI</li><li>REST APIs</li></ul></div>
+      </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Herun Kan. All rights reserved.</p>
-        </div>
-    </footer>
+    <!-- ================= CONTACT ================= -->
+    <section class="section contact" id="contact">
+      <h2 class="section-title">Let's connect</h2>
+      <p class="contact-text">I'm looking for entry-level Data Analyst, Data Engineer and Analytics Engineer roles. Email is the fastest way to reach me.</p>
+      <div class="contact-row">
+        <a href="mailto:herunkan.work@gmail.com" class="contact-email">herunkan.work@gmail.com</a>
+        <button class="btn btn-secondary btn-sm" id="copyEmail" data-email="herunkan.work@gmail.com">Copy</button>
+      </div>
+      <div class="hero-actions">
+        <a href="https://www.linkedin.com/in/herunkan/" class="btn btn-primary" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/herunkan" class="btn btn-secondary" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="resume.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+      <p>© <span id="year">2026</span> Herun Kan</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
 </body>
-</html> 
+</html>
