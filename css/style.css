@@ -210,3 +210,9 @@ a.proof .proof-value { color: var(--accent); }
 }
 .hero > *, .featured-grid > *, .project-grid > * { min-width: 0; }
 @media (max-width: 640px) { .terminal { font-size: .85rem; } .hero-badge { font-size: .72rem; } }
+
+/* ================= Certifications ================= */
+.cert-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: grid; grid-template-columns: 260px 1fr; gap: 1.8rem; align-items: center; }
+.cert-thumb img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; }
+.cert-card .experience-role { margin: .4rem 0 .5rem; }
+@media (max-width: 640px) { .cert-card { grid-template-columns: 1fr; } }
