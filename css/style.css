@@ -213,7 +213,7 @@ a.proof .proof-value { color: var(--accent); }
 
 /* ================= Certifications ================= */
 .cert-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; display: grid; grid-template-columns: 260px 1fr; gap: 1.8rem; align-items: center; }
-.cert-thumb img { width: 100%; display: block; border: 1px solid var(--line); border-radius: 4px; }
+.cert-thumb img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; }
 .cert-card .experience-role { margin: .4rem 0 .5rem; }
 @media (max-width: 640px) { .cert-card { grid-template-columns: 1fr; } }
 
