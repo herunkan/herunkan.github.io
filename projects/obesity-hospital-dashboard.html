@@ -43,7 +43,7 @@
     <a href="../index.html#work" class="back-link">← All projects</a>
 
     <header class="case-header">
-      <p class="card-category">Case study · Data visualization · USC team project</p>
+      <p class="card-category">Case study · Data visualization · USC DSCI 554</p>
       <h1 class="case-title">U.S. Obesity &amp; Hospital Dashboard</h1>
       <p class="case-lede">An interactive dashboard that puts U.S. adult obesity rates next to hospital access. It starts with a national map and trend lines, then zooms into Colorado and Missouri to show where hospitals sit relative to county populations.</p>
       <div class="hero-actions">
@@ -53,8 +53,8 @@
     </header>
 
     <dl class="case-facts">
-      <div><dt>Context</dt><dd>USC DSCI 554 team project</dd></div>
-      <div><dt>Role</dt><dd>Co-developer</dd></div>
+      <div><dt>Context</dt><dd>USC DSCI 554 course project</dd></div>
+      <div><dt>Role</dt><dd>Built the dashboard, incl. the hospital proximity maps</dd></div>
       <div><dt>Stack</dt><dd>React, D3.js, TopoJSON</dd></div>
       <div><dt>Data</dt><dd>CDC BRFSS, hospital compendium, county populations</dd></div>
     </dl>
@@ -74,13 +74,13 @@
     <article class="case-body">
       <section>
         <h2 class="section-title">The question</h2>
-        <p>U.S. adult obesity rose from 27.4% in 2011 to 32.8% in 2023 in the CDC survey data we used. Rates and hospital access both vary a lot by state and county, so we wanted one place to explore two questions side by side: how is obesity changing across states, and how are hospitals distributed relative to where people actually live?</p>
+        <p>U.S. adult obesity rose from 27.4% in 2011 to 32.8% in 2023 in the CDC survey data I used. Rates and hospital access both vary a lot by state and county, so I wanted one place to explore two questions side by side: how is obesity changing across states, and how are hospitals distributed relative to where people actually live?</p>
       </section>
 
       <section>
         <h2 class="section-title">The data</h2>
         <ul class="case-list">
-          <li><strong>Obesity rates.</strong> CDC BRFSS state estimates, 2011–2023. The raw file mixes many survey questions and breakdowns (age, income, race and so on), so we filtered it to one question, "percent of adults aged 18+ who have obesity", at the Total level.</li>
+          <li><strong>Obesity rates.</strong> CDC BRFSS state estimates, 2011–2023. The raw file mixes many survey questions and breakdowns (age, income, race and so on), so I filtered it to one question, "percent of adults aged 18+ who have obesity", at the Total level.</li>
           <li><strong>Hospitals.</strong> A 2022 national hospital compendium with 6,764 hospitals, used for state-level hospital counts.</li>
           <li><strong>State detail.</strong> Geocoded hospital locations for Colorado (166) and Missouri (186), plus 2025 county population estimates for both states.</li>
           <li><strong>Shapes.</strong> U.S. state and county boundaries from the us-atlas TopoJSON files.</li>
