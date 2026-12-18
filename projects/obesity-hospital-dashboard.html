@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U.S. Obesity &amp; Hospital Dashboard: case study | Herun Kan</title>
+  <meta name="description" content="A React and D3 dashboard linking U.S. obesity trends from 2011 to 2023 with hospital locations and county populations in Colorado and Missouri.">
+  <meta name="theme-color" content="#f3f4f5">
+  <meta property="og:title" content="U.S. Obesity &amp; Hospital Dashboard: case study">
+  <meta property="og:description" content="A React and D3 dashboard linking U.S. obesity trends from 2011 to 2023 with hospital locations and county populations in Colorado and Missouri.">
+  <meta property="og:image" content="https://herunkan.github.io/assets/obesity/national-and-trends.jpg">
+  <meta property="og:url" content="https://herunkan.github.io/projects/obesity-hospital-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://herunkan.github.io/projects/obesity-hospital-dashboard.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%232e6a55'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>HK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+  </script>
+</head>
+<body class="case-page">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><span class="logo-mark">HK</span><span class="logo-name">Herun Kan</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../index.html#work">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../resume.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Resume</a>
+        <a href="../index.html#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="main-content case">
+    <a href="../index.html#work" class="back-link">← All projects</a>
+
+    <header class="case-header">
+      <p class="card-category">Case study · Data visualization · USC team project</p>
+      <h1 class="case-title">U.S. Obesity &amp; Hospital Dashboard</h1>
+      <p class="case-lede">An interactive dashboard that puts U.S. adult obesity rates next to hospital access. It starts with a national map and trend lines, then zooms into Colorado and Missouri to show where hospitals sit relative to county populations.</p>
+      <div class="hero-actions">
+        <a href="https://dsci-554.github.io/project-love-and-peace/" class="btn btn-primary" target="_blank" rel="noopener">Open the dashboard ↗</a>
+        <a href="https://github.com/herunkan/Obesity-Hospital-Dashboard" class="btn btn-secondary" target="_blank" rel="noopener">View the code ↗</a>
+      </div>
+    </header>
+
+    <dl class="case-facts">
+      <div><dt>Context</dt><dd>USC DSCI 554 team project</dd></div>
+      <div><dt>Role</dt><dd>Co-developer</dd></div>
+      <div><dt>Stack</dt><dd>React, D3.js, TopoJSON</dd></div>
+      <div><dt>Data</dt><dd>CDC BRFSS, hospital compendium, county populations</dd></div>
+    </dl>
+
+    <div class="case-stats">
+      <div class="stat-card"><span class="stat-number">13</span><span class="stat-label">years of obesity data, 2011–2023</span></div>
+      <div class="stat-card"><span class="stat-number">6,764</span><span class="stat-label">U.S. hospitals in the source file</span></div>
+      <div class="stat-card"><span class="stat-number">352</span><span class="stat-label">hospitals mapped in CO &amp; MO</span></div>
+      <div class="stat-card"><span class="stat-number">3</span><span class="stat-label">linked views</span></div>
+    </div>
+
+    <figure class="case-figure">
+      <img src="../assets/obesity/national-and-trends.jpg" alt="National choropleth of 2023 adult obesity rates by state next to a line chart comparing obesity trends for five states" loading="lazy" decoding="async">
+      <figcaption>National view: a choropleth with a year slider and an obesity / hospital-count toggle, next to state trend lines.</figcaption>
+    </figure>
+
+    <article class="case-body">
+      <section>
+        <h2 class="section-title">The question</h2>
+        <p>U.S. adult obesity rose from 27.4% in 2011 to 32.8% in 2023 in the CDC survey data we used. Rates and hospital access both vary a lot by state and county, so we wanted one place to explore two questions side by side: how is obesity changing across states, and how are hospitals distributed relative to where people actually live?</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">The data</h2>
+        <ul class="case-list">
+          <li><strong>Obesity rates.</strong> CDC BRFSS state estimates, 2011–2023. The raw file mixes many survey questions and breakdowns (age, income, race and so on), so we filtered it to one question, "percent of adults aged 18+ who have obesity", at the Total level.</li>
+          <li><strong>Hospitals.</strong> A 2022 national hospital compendium with 6,764 hospitals, used for state-level hospital counts.</li>
+          <li><strong>State detail.</strong> Geocoded hospital locations for Colorado (166) and Missouri (186), plus 2025 county population estimates for both states.</li>
+          <li><strong>Shapes.</strong> U.S. state and county boundaries from the us-atlas TopoJSON files.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">Preparing it</h2>
+        <div class="rules-grid">
+          <div class="rule"><p class="card-category">Filter</p><p>Kept only the adult obesity question at the Total stratification, which cut the survey file down to one value per state per year.</p></div>
+          <div class="rule"><p class="card-category">Clean values</p><p>Parsed rates as numbers, stripped stray commas, and handled blanks so one bad row couldn't break the map.</p></div>
+          <div class="rule"><p class="card-category">Coordinates</p><p>Normalized hospital locations to [longitude, latitude] whether the source stored them as an array or as separate fields.</p></div>
+          <div class="rule"><p class="card-category">Join to shapes</p><p>Matched state rates and county populations to TopoJSON features by state and county codes so each shape could be colored.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">The views</h2>
+        <ul class="case-list">
+          <li><strong>National choropleth.</strong> States colored by obesity rate, with a year slider for 2011–2023, a toggle to switch to hospital counts, and tooltips with each state's value.</li>
+          <li><strong>Trends over time.</strong> A line chart where you pick up to five states to compare, so differences in level and direction are easy to see.</li>
+          <li><strong>Hospitals by state.</strong> Colorado or Missouri counties shaded by population, with every hospital plotted on top. Clusters around Denver, Kansas City and St. Louis stand out against the large rural counties with few or no hospitals.</li>
+        </ul>
+        <figure class="case-figure">
+          <img src="../assets/obesity/missouri-hospitals.jpg" alt="Missouri counties shaded by 2025 population with hospital locations as red dots, clustered around Kansas City and St. Louis" loading="lazy" decoding="async">
+          <figcaption>Missouri: counties shaded by 2025 population, hospitals as red dots.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2 class="section-title">What it shows</h2>
+        <ul class="case-list">
+          <li>Obesity rose almost everywhere. Every state with data for both 2011 and 2023 went up (Washington, D.C. stayed roughly flat), and West Virginia was highest in 2023 at 41.2%.</li>
+          <li>Hospitals follow population. In both Colorado and Missouri, most hospitals sit in a few metro counties, which leaves large rural areas far from care.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">What I learned</h2>
+        <ul class="case-list">
+          <li>Public health files are wide and mixed. Most of the effort is choosing the right slice of a dataset before anything can be charted.</li>
+          <li>Linking a national overview to a state-level drill-down makes a dashboard much easier to explore than one big map.</li>
+          <li>Building charts directly in D3 inside React meant handling both libraries' update cycles, which taught me a lot about how visualization tools work underneath.</li>
+        </ul>
+      </section>
+    </article>
+
+    <div class="case-footer">
+      <a href="https://dsci-554.github.io/project-love-and-peace/" class="btn btn-primary" target="_blank" rel="noopener">Open the dashboard ↗</a>
+      <a href="../index.html#work" class="btn btn-secondary">← Back to all projects</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav>
+      <p>© <span id="year">2026</span> Herun Kan</p>
+    </div>
+  </footer>
+
+  <script src="../js/case.js"></script>
+</body>
+</html>
