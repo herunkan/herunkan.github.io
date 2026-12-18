@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application Tracker API: case study | Herun Kan</title>
+  <meta name="description" content="A FastAPI and PostgreSQL REST API for tracking job applications, with filtering, pagination, status history, aggregate stats, Alembic migrations and integration tests.">
+  <meta name="theme-color" content="#f3f4f5">
+  <meta property="og:title" content="Job Application Tracker API: case study">
+  <meta property="og:description" content="A FastAPI and PostgreSQL REST API for tracking job applications, with filtering, pagination, status history, aggregate stats, Alembic migrations and integration tests.">
+  <meta property="og:image" content="https://herunkan.github.io/assets/og-image.jpg">
+  <meta property="og:url" content="https://herunkan.github.io/projects/job-application-tracker.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://herunkan.github.io/projects/job-application-tracker.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%232e6a55'/><text x='50' y='64' font-size='42' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>HK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); })();
+  </script>
+</head>
+<body class="case-page">
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="logo"><span class="logo-mark">HK</span><span class="logo-name">Herun Kan</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="../index.html#work">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#skills">Skills</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../resume.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Resume</a>
+        <a href="../index.html#contact" class="btn btn-primary btn-sm">Connect</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="main-content case">
+    <a href="../index.html#work" class="back-link">← All projects</a>
+
+    <header class="case-header">
+      <p class="card-category">Case study · Backend &amp; databases</p>
+      <h1 class="case-title">Job Application Tracker API</h1>
+      <p class="case-lede">I'm applying to a lot of data roles, so I built the tool I wanted for tracking them: a REST API backed by PostgreSQL that stores each application, records every status change, and answers questions like "how many applications are at the interview stage?" with one call.</p>
+      <div class="hero-actions">
+        <a href="https://github.com/herunkan/JobApplicationTracker" class="btn btn-primary" target="_blank" rel="noopener">View the code ↗</a>
+      </div>
+    </header>
+
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Design, build &amp; test</dd></div>
+      <div><dt>Stack</dt><dd>FastAPI, SQLAlchemy 2, Pydantic</dd></div>
+      <div><dt>Database</dt><dd>PostgreSQL in Docker Compose</dd></div>
+      <div><dt>Built</dt><dd>Sep – Dec 2026</dd></div>
+    </dl>
+
+    <div class="case-stats">
+      <div class="stat-card"><span class="stat-number">9</span><span class="stat-label">REST endpoints</span></div>
+      <div class="stat-card"><span class="stat-number">2</span><span class="stat-label">tables, enum-typed status</span></div>
+      <div class="stat-card"><span class="stat-number">11</span><span class="stat-label">integration tests, all passing</span></div>
+      <div class="stat-card"><span class="stat-number">2</span><span class="stat-label">Alembic migrations</span></div>
+    </div>
+
+    <article class="case-body">
+      <section>
+        <h2 class="section-title">The problem</h2>
+        <p>A spreadsheet works for tracking job applications until you want history. Once an application moves from Applied to OA to Interview, the spreadsheet only shows where it is now, not how long each step took. I wanted the data in a real database, with a clean API in front of it and every status change kept.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Data model</h2>
+        <p>Two tables in PostgreSQL. Status is a database enum, so a typo like "Intervew" is rejected by the database itself instead of turning into a new category.</p>
+        <div class="er">
+          <div class="er-table">
+            <p class="er-name">applications</p>
+            <ul>
+              <li><b>id</b><span>bigint · PK, identity</span></li>
+              <li><b>company</b><span>text · not null</span></li>
+              <li><b>role</b><span>text · not null</span></li>
+              <li><b>status</b><span>application_status · not null</span></li>
+              <li><b>apply_date</b><span>date · default today</span></li>
+              <li><b>location, pay, job_url</b><span>text · nullable</span></li>
+              <li><b>job_description</b><span>text · nullable</span></li>
+              <li><b>recruiter_name</b><span>text · added by migration</span></li>
+            </ul>
+          </div>
+          <div class="er-link" aria-hidden="true"><span>1</span><i></i><span>many</span></div>
+          <div class="er-table">
+            <p class="er-name">application_status_history</p>
+            <ul>
+              <li><b>id</b><span>bigint · PK, identity</span></li>
+              <li><b>application_id</b><span>FK → applications · on delete cascade</span></li>
+              <li><b>status</b><span>application_status · not null</span></li>
+              <li><b>changed_at</b><span>timestamp · default now</span></li>
+            </ul>
+            <p class="er-enum"><b>application_status</b> enum: Applied · OA · Interview · Final Round · Rejected · Offer</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">The API</h2>
+        <div class="endpoints">
+          <p><span class="verb get">GET</span><code>/applications</code><em>filter by company, role, location, status · sort by apply date · limit / offset</em></p>
+          <p><span class="verb post">POST</span><code>/applications</code><em>create an application and its first history row</em></p>
+          <p><span class="verb get">GET</span><code>/applications/&#123;id&#125;</code><em>one application, 404 if missing</em></p>
+          <p><span class="verb put">PUT</span><code>/applications/&#123;id&#125;</code><em>replace an application</em></p>
+          <p><span class="verb patch">PATCH</span><code>/applications/&#123;id&#125;</code><em>update some fields; a status change is logged to history</em></p>
+          <p><span class="verb del">DELETE</span><code>/applications/&#123;id&#125;</code><em>delete; history goes with it via cascade</em></p>
+          <p><span class="verb get">GET</span><code>/applications/&#123;id&#125;/history</code><em>status changes in time order</em></p>
+          <p><span class="verb get">GET</span><code>/applications/&#123;id&#125;/detail</code><em>application + history + days since applied</em></p>
+          <p><span class="verb get">GET</span><code>/applications/stats?days=7</code><em>totals by status and company, plus recent count</em></p>
+        </div>
+        <ul class="case-list">
+          <li><strong>Search</strong> uses case-insensitive partial matching (ILIKE), so "northwind" finds "Northwind Analytics".</li>
+          <li><strong>Validation</strong> happens before the database: Pydantic checks request bodies, and query parameters like limit and offset have bounds, so a bad request gets a 422 instead of an error from the database.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">Responses</h2>
+        <p>These are real responses from the API, run locally against PostgreSQL with four made-up applications.</p>
+        <div class="code-grid">
+          <figure class="code-block"><figcaption>GET /applications/stats?days=30</figcaption><pre><code>{
+  &quot;application_count&quot;: 4,
+  &quot;by_status&quot;: { &quot;Applied&quot;: 2, &quot;Interview&quot;: 1, &quot;Rejected&quot;: 1 },
+  &quot;by_company&quot;: {
+    &quot;Northwind Analytics&quot;: 2,
+    &quot;Contoso Health&quot;: 1,
+    &quot;Fabrikam Retail&quot;: 1
+  },
+  &quot;recent_applications&quot;: 4
+}</code></pre></figure>
+          <figure class="code-block"><figcaption>GET /applications/&#123;id&#125;/detail</figcaption><pre><code>{
+  &quot;company&quot;: &quot;Contoso Health&quot;,
+  &quot;role&quot;: &quot;Data Engineer&quot;,
+  &quot;status&quot;: &quot;Interview&quot;,
+  &quot;apply_date&quot;: &quot;2026-12-18&quot;,
+  &quot;status_history&quot;: [
+    { &quot;status&quot;: &quot;Applied&quot;,   &quot;changed_at&quot;: &quot;2026-12-18T02:49:50&quot; },
+    { &quot;status&quot;: &quot;OA&quot;,        &quot;changed_at&quot;: &quot;2026-12-18T02:49:50&quot; },
+    { &quot;status&quot;: &quot;Interview&quot;, &quot;changed_at&quot;: &quot;2026-12-18T02:49:50&quot; }
+  ],
+  &quot;days_since_applied&quot;: 0
+}</code></pre></figure>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Analysis in SQL</h2>
+        <p>Because every status change is stored with a timestamp, the history table supports real funnel questions. One I wrote against it:</p>
+        <figure class="code-block"><pre><code>-- Average days from applying to reaching an interview, by company
+WITH cte AS (
+  SELECT company, role,
+         a.apply_date AS apply_date,
+         h.changed_at AS interview_changed_at
+  FROM applications a
+  JOIN application_status_history h ON a.id = h.application_id
+  WHERE h.status = &#x27;Interview&#x27;
+)
+SELECT company,
+       AVG(interview_changed_at::date - apply_date)
+FROM cte
+GROUP BY company;</code></pre></figure>
+        <p>I also used a window function, <code class="inline">COUNT(*) OVER (PARTITION BY company ORDER BY apply_date)</code>, to get a running count of applications per company.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Engineering practices</h2>
+        <ul class="case-list">
+          <li><strong>Structure.</strong> Routes in <code class="inline">main.py</code>, Pydantic schemas in <code class="inline">schemas.py</code>, reusable query helpers in <code class="inline">services.py</code>, and the session dependency in <code class="inline">database.py</code>.</li>
+          <li><strong>Migrations.</strong> Alembic tracks schema changes, for example adding a recruiter name column without rebuilding the database.</li>
+          <li><strong>Tests.</strong> 11 pytest integration tests run against a separate PostgreSQL test database. A fixture clears the tables before and after each test, and the tests cover creating and updating applications, validation errors, 404s, status history and cascade deletes.</li>
+          <li><strong>Config.</strong> Database settings come from environment files, with a <code class="inline">.env.example</code> for setup and a separate test configuration.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="section-title">What I learned</h2>
+        <ul class="case-list">
+          <li>Putting rules in the schema (enums, foreign keys, cascades, not-null) catches bad data that application code would miss.</li>
+          <li>Storing history as its own table turns a simple tracker into something you can analyze, like time-to-interview by company.</li>
+          <li>Testing against a real PostgreSQL database, with a fixture that resets it for every test, gives much more confidence than testing the routes alone.</li>
+        </ul>
+      </section>
+    </article>
+
+    <div class="case-footer">
+      <a href="https://github.com/herunkan/JobApplicationTracker" class="btn btn-primary" target="_blank" rel="noopener">View the code ↗</a>
+      <a href="../index.html#work" class="btn btn-secondary">← Back to all projects</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#work">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav>
+      <p>© <span id="year">2026</span> Herun Kan</p>
+    </div>
+  </footer>
+
+  <script src="../js/case.js"></script>
+</body>
+</html>
